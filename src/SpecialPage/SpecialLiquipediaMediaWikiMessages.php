@@ -72,7 +72,8 @@ class SpecialLiquipediaMediaWikiMessages extends SpecialPage {
 			. $this->msg( 'liquipediamediawikimessages-add-new-message-link' )->text()
 			. ']]</div>'
 		);
-		$table = '<div class="table-responsive">{| class="wikitable sortable"' . "\n";
+		$table = '<div class="table-responsive">' . "\n";
+		$table .= '{| class="wikitable sortable"' . "\n";
 		$table .= "|-\n"
 			. '!' . $this->msg( 'liquipediamediawikimessages-column-id' )->text() . "\n"
 			. '!' . $this->msg( 'liquipediamediawikimessages-column-name' )->text() . "\n"
@@ -88,7 +89,8 @@ class SpecialLiquipediaMediaWikiMessages extends SpecialPage {
 				. '|[[Special:LiquipediaMediaWikiMessages/edit/' . $row->id . '|edit]]' . "\n"
 				. '|[[Special:LiquipediaMediaWikiMessages/delete/' . $row->id . '|delete]]' . "\n";
 		}
-		$table .= '|}</div>';
+		$table .= '|}' . "\n";
+		$table .= '</div>';
 		$this->output->addWikiTextAsContent( $table );
 	}
 
